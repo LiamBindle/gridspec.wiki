@@ -1,5 +1,25 @@
 A command line utility to apply ESMF_RegridWeightGen weights to datasets should be added. This will avoid some unnecessay IO that is apparent in these examples. This utility for applying ESMF weights should probably go in xESMF.
 
+### ESMF_Regrid example: Sample lat-lon data to C24
+
+```bash
+# Download sample NetCDF data
+wget https://www.unidata.ucar.edu/software/netcdf/examples/sresa1b_ncar_ccsm3-example.nc
+
+# Add "coordinates" attributes to the "tas" variable. ESMF requires this "coordinates" attribute.
+ncatted -a coordinates,tas,o,c,"lon lat" sresa1b_ncar_ccsm3-example.nc
+
+# Create C24 gridspec
+gridspec-create gcs 24
+
+# Create empty datasets to recieve data to
+gridspec-utils touch -m c24_gridspec.nc c24_recv
+
+# Regrid
+ESMF_Regrid -s sresa1b_ncar_ccsm3-example.nc -d c24_gridspec.nc --dstdatafile c24_recv --src_var tas --dst_var tas -m conserve
+```
+
+
 ### ESMF_Regrid example: Cubed-sphere to lat-lon
 
 ```bash
