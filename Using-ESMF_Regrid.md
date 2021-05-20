@@ -17,6 +17,18 @@ gridspec-utils touch -m c24_gridspec.nc c24_recv
 
 # Regrid
 ESMF_Regrid -s sresa1b_ncar_ccsm3-example.nc -d c24_gridspec.nc --dstdatafile c24_recv --src_var tas --dst_var tas -m conserve
+
+# Join the data tiles
+gridspec-utils join c24_recv -m c24_gridspec.nc -d nf -s joinspec.json
+```
+
+where `joinspec.json` is
+
+```json
+{
+  "rename_dict": {},
+  "transpose": ["time", "nf", "Ydim", "Xdim"]
+}
 ```
 
 
